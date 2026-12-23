@@ -26,12 +26,12 @@ const INTENDED = {
   appletv: 'com.samsung.tv.aria-video', plex: 'kIciSQlYEM.plex', youtube: 'com.samsung.tv.cobalt-yt',
   twitch: 'Jz7aUrV2Q4.Twitch', spotify: 'rJeHak5zRg.Spotify', itvx: 'OEvCiupaFR.ITVHub',
   channel4: 'OCaxbgg9v6.chfourctv', now: '1Qb6IoAcGC.NowTV', tvplus: 'com.samsung.tv.tvPlusDeeplinker',
-  gallery: 'com.samsung.tv.gallery', internet: 'org.tizen.browser',
+  gallery: 'com.samsung.tv.gallery', internet: 'org.tizen.browser', mediarr: 'PhewMediar.Mediarr',
 };
 
 test('catalog default order matches the spec', () => {
   assert.deepEqual(C.APPS.filter((e) => !e.hidden).map((e) => e.label),
-    ['Netflix', 'BBC iPlayer', 'Disney+', 'Apple TV', 'Plex', 'YouTube', 'Twitch', 'Spotify', 'ITVX', 'Channel 4', 'NOW']);
+    ['Netflix', 'BBC iPlayer', 'Disney+', 'Apple TV', 'Plex', 'Mediarr', 'YouTube', 'Twitch', 'Spotify', 'ITVX', 'Channel 4', 'NOW']);
   assert.deepEqual(C.APPS.filter((e) => e.hidden).map((e) => e.label), ['Samsung TV Plus', 'Gallery', 'Internet']);
 });
 test('inputs row', () => {

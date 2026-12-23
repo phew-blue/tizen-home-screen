@@ -21,7 +21,9 @@ window.__MOCK_APPS__ = [
   { id: '9Ur5IzDKqV.TizenYouTube', name: 'YouTube', iconPath: '', show: true },
   { id: 'com.samsung.tv.cobalt-ytkids', name: 'YoutubeKids', iconPath: '', show: true },
   { id: 'com.samsung.tv.knox-browser', name: 'Internet', iconPath: '', show: true },
-  { id: 'w2VwCK465D.OTApp', name: 'Samsung TV Plus Privacy Settings', iconPath: '', show: true }
+  { id: 'w2VwCK465D.OTApp', name: 'Samsung TV Plus Privacy Settings', iconPath: '', show: true },
+  // Ours, not in the captured list.
+  { id: 'PhewMediar.Mediarr', name: 'Mediarr', iconPath: '', show: true }
 ];
 window.__MOCK_SOURCES__ = {
   connected: [{ type: 'TV', number: 1 }],

@@ -2,6 +2,8 @@
 
 A fast custom home screen for a Samsung Tizen TV (2020, Tizen 5.5): a single-page web app that replaces the stock launcher with a 1920×1080 grid of streaming apps and inputs. A browser preview (`npm run preview`) lets you iterate on the UI without the TV, and `just tv-install` builds and installs the package onto the set.
 
+`just tv-mediarr` signs and installs the Mediarr app (`tizen/` in phew-blue/mediarr) from the Mediarr server, beside this one.
+
 The TV-side Home-button takeover is deliberately out of scope.
 
 ## Design

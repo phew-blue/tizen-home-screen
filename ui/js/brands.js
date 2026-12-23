@@ -10,6 +10,7 @@
     disney: { mark: 'disneyplus', bg: 'linear-gradient(135deg,#091550,#1f5bd8)', fg: '#fff' },
     appletv: { mark: 'appletv', bg: '#1c1c1e', fg: '#fff' },
     plex: { mark: 'plex', bg: '#1f1f1f', fg: '#e5a00d' },
+    mediarr: { mark: 'mediarr', bg: '#17140e', fg: '#c9a04a' },
     youtube: { mark: 'youtube', bg: '#e62117', fg: '#fff' },
     twitch: { mark: 'twitch', bg: '#9146ff', fg: '#fff' },
     spotify: { mark: 'spotify', bg: '#121212', fg: '#1ed760' },

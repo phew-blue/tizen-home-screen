@@ -11,6 +11,7 @@
     { key: 'disney', label: 'Disney+', match: idMatch('MCmYXNxgcu.DisneyPlus') },
     { key: 'appletv', label: 'Apple TV', match: idMatch('com.samsung.tv.aria-video') },
     { key: 'plex', label: 'Plex', match: idMatch('kIciSQlYEM.plex') },
+    { key: 'mediarr', label: 'Mediarr', match: idMatch('PhewMediar.Mediarr') },
     { key: 'youtube', label: 'YouTube', match: idMatch('com.samsung.tv.cobalt-yt') },
     { key: 'twitch', label: 'Twitch', match: idMatch('Jz7aUrV2Q4.Twitch') },
     { key: 'spotify', label: 'Spotify', match: idMatch('rJeHak5zRg.Spotify') },

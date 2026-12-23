@@ -1,15 +1,25 @@
 #!/usr/bin/env bash
 # Usage: tv-install <git-ref> <app|probe>
+#        tv-install <prod|dev> mediarr      Mediarr's TV app, from that Mediarr server
 set -euo pipefail
 REF=${1:?ref}; KIND=${2:-app}
-case "$KIND" in app|probe) ;; *) echo "usage: tv-install <git-ref> <app|probe> (got KIND=$KIND)" >&2; exit 2;; esac
+case "$KIND" in app|probe|mediarr) ;; *) echo "usage: tv-install <git-ref> <app|probe> | <prod|dev> mediarr (got KIND=$KIND)" >&2; exit 2;; esac
+if [ "$KIND" = mediarr ]; then
+  case "$REF" in
+    prod) MEDIARR=https://mediarr.phew.blue;;
+    dev) MEDIARR=https://mediarr.dev.phew.blue;;
+    *) echo "mediarr comes from prod or dev (got $REF)" >&2; exit 2;;
+  esac
+fi
 : "${TV_HOST:?}" "${TIZEN_AUTHOR_P12_B64:?}" "${TIZEN_AUTHOR_PASSWORD:?}" "${TIZEN_DISTRIBUTOR_P12_B64:?}" "${TIZEN_DISTRIBUTOR_PASSWORD:?}"
 WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 trap 'exit 129' HUP
-git clone --quiet --depth 1 --branch "$REF" https://github.com/phew-blue/tizen-home-screen "$WORK/src"
-cd "$WORK/src"
+if [ "$KIND" != mediarr ]; then
+  git clone --quiet --depth 1 --branch "$REF" https://github.com/phew-blue/tizen-home-screen "$WORK/src"
+  cd "$WORK/src"
+fi
 mkdir -p "$WORK/certs" && umask 077
 base64 -d <<<"$TIZEN_AUTHOR_P12_B64" > "$WORK/certs/author.p12"
 base64 -d <<<"$TIZEN_DISTRIBUTOR_P12_B64" > "$WORK/certs/distributor.p12"
@@ -22,6 +32,10 @@ if [ "$KIND" = app ]; then
   mv "$WORK/wp/wallpapers/wallpapers.js" "$WORK/wp/wallpapers.js"
   node scripts/stage-wgt.mjs ui "$WORK/wp" tizen/config.xml tizen/icon.png "$WORK/stage"
   APP_ID=PhewTvHome.Home
+elif [ "$KIND" = mediarr ]; then
+  curl -fsS -o "$WORK/app.zip" "$MEDIARR/tv-app.zip"
+  mkdir -p "$WORK/stage" && unzip -q "$WORK/app.zip" -d "$WORK/stage"
+  APP_ID=PhewMediar.Mediarr
 else
   mkdir -p "$WORK/stage" && cp tizen/probe/* "$WORK/stage/"
   APP_ID=PhewProbe1.Probe
